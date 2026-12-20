@@ -24,7 +24,7 @@ An openFPGA port of the **Taito F3 Arcade System** for the **Analogue Pocket**, 
 - **Configurable Turbo / Auto-Fire:** Frame-synchronized auto-fire (`Off`, `10 Hz`, `15 Hz`, `30 Hz`) with independent per-button enable for Buttons 1–4 in Core Settings.
 - **Persistent 93C46 EEPROM NVRAM:** Automatic load and save of per-game `.sav` EEPROM data (`/Saves/taitof3/danimanx.SpaceFish/<game>.sav`) for cabinet settings, high scores, and clean subsequent boots on titles like *Bubble Memories*.
 - **Full Dock & Custom Controls Support:** Configured for handheld and dock play with APF-compliant remappable action buttons and Start+Select chords.
-- **Analogizer (branch `analogizer`):** analog video (RGBS at 15 kHz) and SNAC controllers (DB15, NES, SNES, PlayStation; one or two players) through the [Analogizer](https://github.com/RndMnkIII/Analogizer/wiki) adapter. See [`Analogizer.md`](Analogizer.md). It builds and meets timing in CI, at the price of removing the core's debug overlay; nothing is tested on hardware.
+- **Analogizer (this core is the `_Analogizer` variant):** analog video (RGBS at 15 kHz) and SNAC controllers (DB15, NES, SNES, PlayStation; one or two players) through the [Analogizer](https://github.com/RndMnkIII/Analogizer/wiki) adapter. See [`Analogizer.md`](Analogizer.md). It builds and meets timing in CI, at the price of removing the core's debug overlay; nothing is tested on hardware.
 
 ---
 
@@ -108,7 +108,7 @@ An openFPGA port of the **Taito F3 Arcade System** for the **Analogue Pocket**, 
 
 ---
 
-## Analogizer Support (branch `analogizer`)
+## Analogizer Support
 
 This branch adds support for the [Analogizer](https://github.com/RndMnkIII/Analogizer/wiki) adapter on the Analogue Pocket's cartridge port. The first version is deliberately small, because the core already fills the FPGA:
 
@@ -229,5 +229,5 @@ Contributions, test reports, and hardware verification are welcome!
 - TG68K.C 68020/68000 CPU core by **Tobias Gubener**.
 - ES5505 Ensoniq sound core by **spacestate1**.
 - openFPGA APF framework and tools by **Analogue**.
-- Analogizer layer and the shared Analogizer RTL by **RndMnkIII** ([Analogizer](https://github.com/RndMnkIII/Analogizer)), added in the `analogizer` branch; the SpaceFish game logic is DanimanX's.
+- Analogizer layer and the shared Analogizer RTL by **RndMnkIII** ([Analogizer](https://github.com/RndMnkIII/Analogizer)), added in the Analogizer support; the SpaceFish game logic is DanimanX's.
 - Licensed under the **GNU General Public License v3.0 (GPL-3.0)**.

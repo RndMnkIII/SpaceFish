@@ -5,7 +5,7 @@ name: Analogizer build
 
 on:
   push:
-    branches: [analogizer]
+    branches: [master]
     paths-ignore: ['**.md']
   workflow_dispatch:
     inputs:
@@ -17,7 +17,7 @@ on:
         required: false
         default: "chriz2600/quartus-lite:23.1.1"
       variant:
-        description: "lite: RGBS and SNAC DB15/NES/SNES (as in the QSF). full: the whole Analogizer layer (scandoubler, HQ2x, Y/C, YPbPr, PSX, N64, PCE), which may not fit. baseline: the official sources of master without any Analogizer, to measure what the core alone uses (use with timing_gate=report)"
+        description: "lite: RGBS and SNAC DB15/NES/SNES (as in the QSF). full: the whole Analogizer layer (scandoubler, HQ2x, Y/C, YPbPr, PSX, N64, PCE), which may not fit. baseline: the last official sources before Analogizer support (commit fe9044b) without any Analogizer, to measure what the core alone uses (use with timing_gate=report)"
         required: false
         default: "lite"
         type: choice
@@ -78,10 +78,10 @@ jobs:
         run: |
           [[ "$SEED" =~ ^[0-9]+$ ]] || { echo "::error::seed must be a number"; exit 1; }
           printf '\nset_global_assignment -name SEED %s\n' "$SEED" >> src/fpga/pocket_spacefish.qsf
-      - name: Baseline, the official sources of master
+      - name: Baseline, the official sources before Analogizer (fe9044b)
         if: env.VARIANT == 'baseline'
         run: |
-          git fetch --depth=1 origin master
+          git fetch --depth=1 origin fe9044befbf627144f9fea0638b29920f4ed5e49
           git checkout FETCH_HEAD -- src/fpga apf
           git status --short | head
       - name: Build the full Analogizer layer

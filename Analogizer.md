@@ -207,7 +207,7 @@ missing before bringing Y/C, YPbPr and the scandoubler back.
 
 ## Build
 
-`.github/workflows/analogizer-build.yml` runs on every push to the `analogizer` branch (except Markdown-only changes)
+`.github/workflows/analogizer-build.yml` runs on every push to `master` (except Markdown-only changes)
 and by hand (`workflow_dispatch`). Three jobs:
 
 1. **sim**: the Verilator benches in `src/fpga/analogizer/sim` (layer merge, N64 Joybus engine, N64 on SNAC), including
@@ -221,7 +221,7 @@ Artifacts are the reversed bitstream, the Quartus reports and the package (`Spac
 `v*-analogizer.*` runs `analogizer-release.yml`, which turns the last successful, timing-clean build of that commit
 into a pre-release (it refuses if `src`, `apf` or the packager changed since that build).
 
-Results (GitHub Actions, Quartus 23.1, `analogizer` branch with `ANALOGIZER_LITE` and `SPACEFISH_NO_DEBUG`):
+Results (GitHub Actions, Quartus 23.1, with `ANALOGIZER_LITE` and `SPACEFISH_NO_DEBUG`):
 
 | | Official v1.2.1 (baseline run) | With Analogizer (lite, no debug overlay) |
 |---|---|---|

@@ -23,8 +23,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          read -r id sha < <(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/analogizer-build.yml/runs?branch=analogizer&status=success&per_page=1" -q '.workflow_runs[0] | "\(.id) \(.head_sha)"' | tr -d '\r')
-          [ -n "${id:-}" ] && [ "$id" != "null" ] || { echo "::error::There is no successful Analogizer build on the analogizer branch"; exit 1; }
+          read -r id sha < <(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/analogizer-build.yml/runs?status=success&per_page=1" -q '.workflow_runs[0] | "\(.id) \(.head_sha)"' | tr -d '\r')
+          [ -n "${id:-}" ] && [ "$id" != "null" ] || { echo "::error::There is no successful Analogizer build"; exit 1; }
           git diff --quiet "$sha" HEAD -- src apf tools/package_pocket.py ':!src/fpga/analogizer/sim' || { echo "::error::The FPGA sources changed since build $id ($sha)"; exit 1; }
           echo "::notice::Bitstream of build $id, commit $sha"
           echo "RUN_ID=$id" >> "$GITHUB_ENV"

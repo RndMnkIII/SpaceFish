@@ -100,9 +100,9 @@ When loaded via openFPGA, `pk_io.sv` automatically extracts the header and confi
 
 ---
 
-## 7. Analogizer (branch `analogizer`)
+## 7. Analogizer
 
-The `analogizer` branch adds the shared Analogizer layer (`src/fpga/analogizer/`) around the unchanged game logic. The
+The Analogizer support adds the shared Analogizer layer (`src/fpga/analogizer/`) around the unchanged game logic. The
 raster is tapped in `f3_pocket_top.sv` on `clk_sys` (pixel enable = `clk_sys / 8`, 432 × 262 total, 320 visible) and
 fed to `analogizer_layer` in `core_top.v`; the cartridge port, no longer tied off, carries the analog video and the
 SNAC pads, which are merged into `cont1_key` and `cont2_key` (players 1 and 2).
