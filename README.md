@@ -1,4 +1,4 @@
-# SpaceFish
+# SpaceFish with Analogizer Support
 
 <p align="center">
   <img src="banner.png" alt="SpaceFish - Taito F3 System openFPGA Core" width="700">
